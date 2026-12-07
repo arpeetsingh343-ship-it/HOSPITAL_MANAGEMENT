@@ -9,6 +9,17 @@ struct Medicine
     string name;
     int quantity;
     double price;
+    int getId()
+{
+    return id;
+}
+    void display()
+{
+    cout << "ID: " << id << endl;
+    cout << "Name: " << name << endl;
+    cout << "Quantity: " << quantity << endl;
+    cout << "Price: " << price << endl;
+}
 };
 
 class Equipment
@@ -21,6 +32,14 @@ private:
     double price;
 
 public:
+Equipment()
+{
+    id = 0;
+    name = "";
+    department = "";
+    quantity = 0;
+    price = 0;
+}
     Equipment(int i, string n, string d, int q, double p)
     {
         id = i;
@@ -54,6 +73,97 @@ public:
         cout << "Price: " << price << endl;
     }
 };
+template <class T>
+class Store
+{
+private:
+    T* items;
+    int capacity;
+    int count;
+
+public:
+    Store()
+    {
+        capacity = 2;
+        count = 0;
+        items = new T[capacity];
+    }
+    void resize()
+{
+    int newCapacity = capacity * 2;
+
+    T* newItems = new T[newCapacity];
+
+    for (int i = 0; i < count; i++)
+    {
+        newItems[i] = items[i];
+    }
+
+    delete[] items;
+
+    items = newItems;
+    capacity = newCapacity;
+}
+void add(T item)
+{
+    if (count == capacity)
+    {
+        resize();
+    }
+
+    items[count] = item;
+    count++;
+}
+void displayAll()
+{
+    if (count == 0)
+    {
+        cout << "Store is empty!" << endl;
+        return;
+    }
+
+    for (int i = 0; i < count; i++)
+    {
+        items[i].display();
+        cout << "-------------------" << endl;
+    }
+}
+void searchById(int searchId)
+{
+    for (int i = 0; i < count; i++)
+    {
+        if (items[i].getId() == searchId)
+        {
+            cout << "Item found!" << endl;
+            items[i].display();
+            return;
+        }
+    }
+
+    cout << "Item not found!" << endl;
+}
+void removeByIndex(int index)
+{
+    if (index < 0 || index >= count)
+    {
+        cout << "Invalid index!" << endl;
+        return;
+    }
+
+    for (int i = index; i < count - 1; i++)
+    {
+        items[i] = items[i + 1];
+    }
+
+    count--;
+
+    cout << "Item removed successfully!" << endl;
+}
+~Store()
+{
+    delete[] items;
+}
+};
 
 int main()
 {
@@ -74,6 +184,18 @@ int main()
 
     cout << "\nEQUIPMENT DETAILS" << endl;
     e1.display();
+    Store<Medicine> medicineStore;
+
+medicineStore.add(m1);
+
+cout << "\nMEDICINE STORE" << endl;
+medicineStore.displayAll();
+Store<Equipment> equipmentStore;
+
+equipmentStore.add(e1);
+
+cout << "\nEQUIPMENT STORE" << endl;
+equipmentStore.displayAll();
 
     return 0;
 }
