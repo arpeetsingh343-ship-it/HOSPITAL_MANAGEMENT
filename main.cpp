@@ -13,6 +13,15 @@ struct Medicine
 {
     return id;
 }
+int getQuantity()
+{
+    return quantity;
+}
+
+double getPrice()
+{
+    return price;
+}
     void display()
 {
     cout << "ID: " << id << endl;
@@ -163,7 +172,32 @@ void removeByIndex(int index)
 {
     delete[] items;
 }
+
 };
+template <class T>
+T findMaxQuantity(T a, T b)
+{
+    if (a.getQuantity() > b.getQuantity())
+    {
+        return a;
+    }
+    else
+    {
+        return b;
+    }
+}
+template <class T>
+T findMinPrice(T a, T b)
+{
+    if (a.getPrice() < b.getPrice())
+    {
+        return a;
+    }
+    else
+    {
+        return b;
+    }
+}
 
 int main()
 {
@@ -196,6 +230,16 @@ equipmentStore.add(e1);
 
 cout << "\nEQUIPMENT STORE" << endl;
 equipmentStore.displayAll();
+Medicine m2 = {102, "Crocin", 50, 10.0};
+
+Medicine maxMedicine = findMaxQuantity(m1, m2);
+Medicine minMedicine = findMinPrice(m1, m2);
+
+cout << "\nMedicine with Maximum Quantity:" << endl;
+maxMedicine.display();
+
+cout << "\nMedicine with Minimum Price:" << endl;
+minMedicine.display();
 
     return 0;
 }
