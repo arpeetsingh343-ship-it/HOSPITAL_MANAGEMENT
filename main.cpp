@@ -82,6 +82,16 @@ Equipment()
         cout << "Price: " << price << endl;
     }
 };
+class StoreException
+{
+public:
+    string message;
+
+    StoreException(string msg)
+    {
+        message = msg;
+    }
+};
 template <class T>
 class Store
 {
@@ -153,10 +163,14 @@ void searchById(int searchId)
 }
 void removeByIndex(int index)
 {
+    if (count == 0)
+    {
+        throw StoreException("Store is empty!");
+    }
+
     if (index < 0 || index >= count)
     {
-        cout << "Invalid index!" << endl;
-        return;
+        throw StoreException("Invalid index!");
     }
 
     for (int i = index; i < count - 1; i++)
@@ -240,6 +254,23 @@ maxMedicine.display();
 
 cout << "\nMedicine with Minimum Price:" << endl;
 minMedicine.display();
+try
+{
+    medicineStore.removeByIndex(10);
+}
+catch (StoreException e)
+{
+    cout << "Error: " << e.message << endl;
+}
+try
+{
+    Store<Medicine> emptyStore;
+    emptyStore.removeByIndex(0);
+}
+catch (StoreException e)
+{
+    cout << "Error: " << e.message << endl;
+}
 
     return 0;
 }
